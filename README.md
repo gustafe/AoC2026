@@ -12,7 +12,7 @@ myself without help.
 
 Running score: 4 / 4
 
-### Day 2: Fulminating Farmland
+### [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2)
 
 Score: 2
 
