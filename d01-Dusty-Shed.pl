@@ -24,17 +24,21 @@ while (<$fh>) { chomp; s/\r//gm; push @input, $_; }
 my %freq;
 
 for my $id (@input) {
-    $freq{$id}++
+    $freq{$id}++;
 }
 
-my $top_3 = product((sort {$freq{$b} <=> $freq{$a}} keys %freq)[0,1,2]);
-my $bot_3 = product((sort {$freq{$a} <=> $freq{$b}} keys %freq)[0,1,2]);
-#say $top_3;
-#say $bot_3;
-							
+my $ans = { 1 => 1, 2 => 1 };
+for my $idx ( 0 .. 2 ) {
+    $ans->{1} *= ( sort { $freq{$a} <=> $freq{$b} } keys %freq )[ -1 - $idx ];
+    $ans->{2} *= ( sort { $freq{$a} <=> $freq{$b} } keys %freq )[$idx];
+}
+
 ### FINALIZE - tests and run time
-is($top_3, 134626765,"Part 1: $top_3");
-is($bot_3, 220355787,"Part 2: $bot_3");
+is( $ans->{1}, 134626765, "Part 1: " . $ans->{1} );
+is( $ans->{2}, 220355787, "Part 2: " . $ans->{2} );
+
+#is($top_3, 134626765,"Part 1: $top_3");
+#is($bot_3, 220355787,"Part 2: $bot_3");
 done_testing();
 say sec_to_hms(tv_interval($start_time));
 
@@ -49,7 +53,7 @@ sub sec_to_hms {
 
 =pod
 
-=head3 L<Day 1: Dusty Shed|https://adventofcode.com/2026/day/1>
+=head3 Day 1: Dusty Shed
 
 =encoding utf8
 
