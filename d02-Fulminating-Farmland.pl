@@ -19,24 +19,25 @@ my @input;
 my $file = $testing ? 'test.txt' : 'input.txt';
 open( my $fh, '<', "$file" );
 while (<$fh>) { chomp; s/\r//gm; push @input, $_; }
-
 ### CODE
 my @instr = split( //, $input[0] );
 my %freq;
 for my $i (@instr) {
     $freq{$i}++;
 }
-my %map = ( r => 0, o => 1, y => 2, g => 3, b => 4, v => 5 );
-
-# we populate the entire frequency hash, needed for some test cases
-for my $k ( keys %map ) {
-    if ( !defined $freq{$k} ) {
-        $freq{$k} = 0;
-    }
-}
 my @dists = qw/r o y g b v/;
 
-my %ans;
+my %map;
+# create a hash with the colors in the right position
+for my $idx (0..$#dists) {
+    $map{$dists[$idx]} = $idx
+}
+
+# we populate the entire frequency hash, needed for some test cases
+for my $k ( keys %map ) { $freq{$k} = 0 unless defined $freq{$k} }
+
+
+my $ans;
 
 # part 1
 my $curr  = 0;
@@ -54,7 +55,7 @@ while (@instr) {
     say $steps if $testing;
     $curr = $map{$next};
 }
-$ans{1} = $steps;
+$ans->{1} = $steps;
 
 # part 2
 $curr  = 0;
@@ -75,10 +76,10 @@ LOOP: while ( any { $_ > 0 } ( values %freq ) ) {
     }
 
 }
-$ans{2} = $steps;
+$ans->{2} = $steps;
 ### FINALIZE - tests and run time
-is( $ans{1}, 3914, "Part 1: " . $ans{1} );
-is( $ans{2}, 6451, "Part 2: " . $ans{2} );
+is( $ans->{1}, 3914, "Part 1: " . $ans->{1} );
+is( $ans->{2}, 6451, "Part 2: " . $ans->{2} );
 done_testing();
 say sec_to_hms( tv_interval($start_time) );
 
@@ -93,7 +94,7 @@ sub sec_to_hms {
 
 =pod
 
-=head3 L<Day 2: Fulminating Farmland|https://adventofcode.com/2026/day/2>
+=head3 Day 2: Fulminating Farmland
 
 =encoding utf8
 
