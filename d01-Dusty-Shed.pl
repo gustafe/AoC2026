@@ -26,19 +26,15 @@ my %freq;
 for my $id (@input) {
     $freq{$id}++;
 }
+my @sorted = sort { $freq{$a} <=> $freq{$b} } keys %freq;
 
-my $ans = { 1 => 1, 2 => 1 };
-for my $idx ( 0 .. 2 ) {
-    $ans->{1} *= ( sort { $freq{$a} <=> $freq{$b} } keys %freq )[ -1 - $idx ];
-    $ans->{2} *= ( sort { $freq{$a} <=> $freq{$b} } keys %freq )[$idx];
-}
+my $ans->{1} = product( splice( @sorted, -3, 3 ) );
+   $ans->{2} = product( splice( @sorted,  0, 3 ) );
 
 ### FINALIZE - tests and run time
 is( $ans->{1}, 134626765, "Part 1: " . $ans->{1} );
 is( $ans->{2}, 220355787, "Part 2: " . $ans->{2} );
 
-#is($top_3, 134626765,"Part 1: $top_3");
-#is($bot_3, 220355787,"Part 2: $bot_3");
 done_testing();
 say sec_to_hms(tv_interval($start_time));
 
