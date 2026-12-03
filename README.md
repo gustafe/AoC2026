@@ -10,7 +10,13 @@ same directory as the file.
 I award myself one point per star, but only if I manage to solve it
 myself without help.
 
-Running score: 4 / 4
+Running score: 6 / 6
+
+### [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3)
+
+A part 2 with a literal twist! 
+
+Score: 2
 
 ### [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2)
 
