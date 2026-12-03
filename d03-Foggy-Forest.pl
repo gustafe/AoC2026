@@ -42,8 +42,7 @@ for my $R ( sort { $a <=> $b } keys %$M ) {
     for my $C ( sort { $a <=> $b } keys %{ $M->{$R} } ) {
 
         # we have a top-left corner, check out trees to the right
-        for my $tr ( sort keys %{ $M->{$R} } ) {
-            next unless $tr > $C;
+        for my $tr ( grep {$_ > $C } keys %{ $M->{$R} } ) {
             my $side = $tr - $C;
 
             # check down both sides
@@ -69,9 +68,8 @@ for my $R ( sort { $a <=> $b } keys %$M ) {
 
 	# search for top-right corners in the quadrant to the right
 	# and below of current top-left corner
-        for my $r ( $R + 1 .. $maxrow ) {
-            for my $c ( $C .. $maxcol ) {
-                next unless $M->{$r}{$c};
+        for my $r ( grep {$_ > $R} keys %$M ) {
+            for my $c ( grep { $_ >= $C } keys %{$M->{$r}} ) {
                 my $dr = $r - $R;
                 my $dc = $c - $C;
 
