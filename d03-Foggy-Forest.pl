@@ -22,74 +22,39 @@ while (<$fh>) { chomp; s/\r//gm; push @input, $_; }
 
 ### CODE
 my $M;
-my $row    = 0;
-my $maxcol = 0;
+my $row = 0;
 for my $line (@input) {
     my $col = 0;
     for my $chr ( split( //, $line ) ) {
         $M->{$row}{$col}++ if $chr eq '#';
         $col++;
     }
-    $maxcol = $col if $col > $maxcol;
     $row++;
 }
+
 dump $M if $testing;
-my $maxrow = max( keys %$M );
-my @squares;
-
-# part 1
+my $ans;
 for my $R ( sort { $a <=> $b } keys %$M ) {
     for my $C ( sort { $a <=> $b } keys %{ $M->{$R} } ) {
 
-        # we have a top-left corner, check out trees to the right
-        for my $tr ( grep {$_ > $C } keys %{ $M->{$R} } ) {
-            my $side = $tr - $C;
-
-            # check down both sides
-            if ( $M->{ $R + $side }{$C} and $M->{ $R + $side }{ $C + $side } )
-            {
-                push @squares,
-                    [
-                    [ $R,         $C ],
-                    [ $R,         $C + $side ],
-                    [ $R + $side, $C ],
-                    [ $R + $side, $C + $side ]
-                    ];
-            }
-        }
-    }
-}
-my $ans->{1} = scalar @squares;
-
-@squares = ();
-
-for my $R ( sort { $a <=> $b } keys %$M ) {
-    for my $C ( sort { $a <=> $b } keys %{ $M->{$R} } ) {
-
-	# search for top-right corners in the quadrant to the right
-	# and below of current top-left corner
-        for my $r ( grep {$_ > $R} keys %$M ) {
-            for my $c ( grep { $_ >= $C } keys %{$M->{$r}} ) {
+        # search for top-right corners in the quadrant to the right
+        # and below of current top-left corner
+        for my $r ( grep { $_ > $R } keys %$M ) {
+            for my $c ( grep { $_ >= $C } keys %{ $M->{$r} } ) {
                 my $dr = $r - $R;
                 my $dc = $c - $C;
 
                 # check other corners
                 # o/~ don't now much about geometry...
-                if ($M->{ $R + $dr + $dc }{ $C + $dc - $dr } and    # bottom right
-                    $M->{ $R + $dc }{ $C - $dr } ) {                # bottom left
-                    push @squares,
-                        [
-                        [ $R,             $C ],
-                        [ $R + $dr,       $C + $dc ],
-                        [ $R + $dr + $dc, $C + $dc - $dr ],
-                        [ $R + $dc,       $C - $dr ]
-                        ];
+                if ($M->{ $R + $dr + $dc }{ $C + $dc - $dr }  and    # bottom right
+                    $M->{ $R + $dc }{ $C - $dr } ) {                 # bottom left
+                    $ans->{2}++;
+                    $ans->{1}++ if $dc == 0;    # we have an upright square, add to part 1
                 }
             }
         }
     }
 }
-$ans->{2} = scalar @squares;
 
 ### FINALIZE - tests and run time
 is( $ans->{1}, 390,  "Part 1: " . $ans->{1} );
@@ -103,6 +68,7 @@ sub sec_to_hms {
     return sprintf("Duration: %02dh%02dm%02ds (%.3f ms)",
     int( $s/(3600) ), ($s/60) % 60, $s % 60, $s * 1000 );
 }
+
 ###########################################################
 
 =pod
