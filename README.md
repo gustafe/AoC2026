@@ -10,7 +10,19 @@ same directory as the file.
 I award myself one point per star, but only if I manage to solve it
 myself without help.
 
-Running score: 6 / 6
+Running score: 9 / 10
+
+### [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5)
+
+This was a fun one. I had a hard time figuring out part 2 and had to rework my solution quite heavily to solve it. 
+
+Score: 2
+
+### [Day 4: Perilous Pier](https://adventofcode.com/2026/day/4)
+
+Today was a tough one. I had the basic idea down for a solution but had to look up the details. Deducting one point for that.
+
+Score: 1
 
 ### [Day 3: Foggy Forest](https://adventofcode.com/2026/day/3)
 
@@ -18,13 +30,13 @@ A part 2 with a literal twist!
 
 Score: 2
 
-### [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2)
+### Day 2: Fulminating Farmland
 
 Score: 2
 
 Part 2 was harder than I had hoped it would be, but in the end I'm pretty happy with my solution.
 
-### [Day 1: Dusty Shed](https://adventofcode.com/2026/day/1)
+### Day 1: Dusty Shed
 
 Eazy peazy 😉
 
