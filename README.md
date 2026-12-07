@@ -10,7 +10,13 @@ same directory as the file.
 I award myself one point per star, but only if I manage to solve it
 myself without help.
 
-Running score: 10 / 12
+Running score: 12 / 12
+
+### [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
+
+Got my 2 stars but the code is a total mess. Right now I cannot even look at this anymore.
+
+Score: 2
 
 ### [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
 
