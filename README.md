@@ -10,7 +10,17 @@ same directory as the file.
 I award myself one point per star, but only if I manage to solve it
 myself without help.
 
-Running score: 12 / 12
+## TODO
+
+- Day 7 part 2
+
+Running score: 13 / 14
+
+### [Day 7: Lava Flows](https://adventofcode.com/2026/day/7)
+
+A fun problem but I only had time for part 1 today.
+
+Score: 1
 
 ### [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
 

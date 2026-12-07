@@ -18,6 +18,12 @@ same directory as the file.
 I award myself one point per star, but only if I manage to solve it
 myself without help.
 
+=head2 TODO
 
+=over
+
+=item Day 7 part 2
+
+=back
 
 =cut
