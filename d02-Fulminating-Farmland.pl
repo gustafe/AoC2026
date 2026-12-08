@@ -94,7 +94,7 @@ sub sec_to_hms {
 
 =pod
 
-=head3 Day 2: Fulminating Farmland
+=head3 L<Day 2: Fulminating Farmland|https://adventofcode.com/2026/day/2>
 
 =encoding utf8
 

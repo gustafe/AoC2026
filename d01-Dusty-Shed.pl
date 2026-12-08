@@ -49,7 +49,7 @@ sub sec_to_hms {
 
 =pod
 
-=head3 Day 1: Dusty Shed
+=head3 L<Day 1: Dusty Shed|https://adventofcode.com/2026/day/2>
 
 =encoding utf8
 
