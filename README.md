@@ -14,7 +14,7 @@ myself without help.
 
 - Day 7 part 2
 
-Running score: 13 / 14
+Running score: 12 / 14
 
 ### [Day 7: Lava Flows](https://adventofcode.com/2026/day/7)
 
@@ -27,12 +27,6 @@ Score: 1
 Got my 2 stars but the code is a total mess. Right now I cannot even look at this anymore.
 
 Score: 2
-
-### [Day 6: Obscured Airfield](https://adventofcode.com/2026/day/6)
-
-Part 1 submitted for now, code is a real mess, I need to take a break from this. 
-
-Score: 1
 
 ### [Day 5: Rhythmic Factory](https://adventofcode.com/2026/day/5)
 
@@ -52,13 +46,13 @@ A part 2 with a literal twist!
 
 Score: 2
 
-### Day 2: Fulminating Farmland
+### [Day 2: Fulminating Farmland](https://adventofcode.com/2026/day/2)
 
 Score: 2
 
 Part 2 was harder than I had hoped it would be, but in the end I'm pretty happy with my solution.
 
-### Day 1: Dusty Shed
+### [Day 1: Dusty Shed](https://adventofcode.com/2026/day/2)
 
 Eazy peazy 😉
 
