@@ -24,6 +24,8 @@ myself without help.
 
 =item Day 7 part 2
 
+=item Day 8 part 2
+
 =back
 
 =cut

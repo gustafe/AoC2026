@@ -13,8 +13,15 @@ myself without help.
 ## TODO
 
 - Day 7 part 2
+- Day 8 part 2
 
-Running score: 12 / 14
+Running score: 13 / 16
+
+### [Day 8: Word Pass](https://adventofcode.com/2026/day/8)
+
+Part 1 only for now.
+
+Score: 1
 
 ### [Day 7: Lava Flows](https://adventofcode.com/2026/day/7)
 
