@@ -15,7 +15,13 @@ myself without help.
 - Day 7 part 2
 - Day 8 part 2
 
-Running score: 13 / 16
+Running score: 14 / 18
+
+### [Day 9: Peaceful Parlor](https://adventofcode.com/2026/day/9)
+
+Again, only managed to solve part 1 today.
+
+Score: 1
 
 ### [Day 8: Word Pass](https://adventofcode.com/2026/day/8)
 
