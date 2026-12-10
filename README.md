@@ -14,8 +14,16 @@ myself without help.
 
 - Day 7 part 2
 - Day 8 part 2
+- Day 9 part 2
+- Day 10 part 2
 
-Running score: 14 / 18
+Running score: 15 / 20
+
+### [Day 10: Icy Expanse](https://adventofcode.com/2026/day/10)
+
+Part 2 will have to wait, I have quite a backlog now!
+
+Score: 1
 
 ### [Day 9: Peaceful Parlor](https://adventofcode.com/2026/day/9)
 
